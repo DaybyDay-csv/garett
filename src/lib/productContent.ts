@@ -691,7 +691,7 @@ const productContentMap: Record<string, ProductContent> = {
         },
         {
           title: 'Garantía de compatibilidad',
-          description: 'Si está en nuestra tienda oficial, es compatible con tu dispositivo Intermex Beauty. Sin sorpresas, sin problemas.'
+          description: 'Si está en nuestra tienda oficial, es compatible con tu dispositivo Garett Beauty. Sin sorpresas, sin problemas.'
         },
         {
           title: 'Stock permanente',

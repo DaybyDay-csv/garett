@@ -2,7 +2,7 @@
 // Recibe "checkout.session.completed" y envía dos emails (Cloudflare Email Sending):
 //   1. Notificación interna a NOTIFY_EMAIL (la de siempre).
 //   2. Confirmación al CLIENTE con nº de pedido e importe (a customer_details.email;
-//      si el checkout no trajo email, a CUSTOMER_FALLBACK_EMAIL o info@intermexbeauty.es).
+//      si el checkout no trajo email, a CUSTOMER_FALLBACK_EMAIL o info@garettespaña.es).
 //
 // Secretos esperados en Cloudflare Pages:
 //   STRIPE_WEBHOOK_SECRET   — secreto de firma del endpoint de Stripe (whsec_...)
@@ -146,7 +146,7 @@ async function sendEmail(env: Env, session: StripeSession, items: StripeLineItem
     : '—';
   const total = eur(session.amount_total);
 
-  const subject = `Nuevo pedido Intermex Beauty — ${total}`;
+  const subject = `Nuevo pedido Garett Beauty — ${total}`;
   const html = `<h2 style="font-family:sans-serif">Nuevo pedido recibido</h2>
 <table style="width:100%;border-collapse:collapse;font-family:sans-serif;font-size:14px">${ITEMS_TABLE(items)}</table>
 <p style="font-family:sans-serif;font-size:16px"><strong>Total: ${total}</strong></p>
@@ -155,14 +155,14 @@ async function sendEmail(env: Env, session: StripeSession, items: StripeLineItem
 <h3 style="font-family:sans-serif">Envío</h3>
 <p style="font-family:sans-serif;font-size:14px">${shipping}</p>
 <p style="font-family:sans-serif;font-size:12px;color:#888">Session: ${session.id}</p>`;
-  const text = `Nuevo pedido Intermex Beauty — ${total}\n\n${ITEMS_TEXT(items)}\n\nTotal: ${total}\n\nCliente: ${customerName} <${customerEmail}> (${customerPhone})\nEnvío: ${shipping}\nSession: ${session.id}`;
+  const text = `Nuevo pedido Garett Beauty — ${total}\n\n${ITEMS_TEXT(items)}\n\nTotal: ${total}\n\nCliente: ${customerName} <${customerEmail}> (${customerPhone})\nEnvío: ${shipping}\nSession: ${session.id}`;
 
   await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/email/sending/send`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       to,
-      from: { address: from, name: 'Intermex Beauty' },
+      from: { address: from, name: 'Garett Beauty' },
       subject,
       html,
       text,
@@ -174,7 +174,7 @@ async function sendEmail(env: Env, session: StripeSession, items: StripeLineItem
  * Confirmación al CLIENTE (nº de pedido, importe y resumen).
  *
  * Destino: el email que el cliente dio en el checkout. Si no existe (pago sin
- * email), se envía a info@intermexbeauty.es para que no se pierda la
+ * email), se envía a info@garettespaña.es para que no se pierda la
  * confirmación. El remitente sigue siendo FROM_EMAIL (pedidos@garettespaña.es
  * por defecto, no se toca).
  */
@@ -185,8 +185,8 @@ async function sendEmailCliente(env: Env, session: StripeSession, items: StripeL
   if (!accountId || !token) return;
 
   const emailCliente = session.customer_details?.email;
-  // Regla: si no hay email de cliente, la confirmación va a info@intermexbeauty.es.
-  const to = emailCliente || env.CUSTOMER_FALLBACK_EMAIL || 'info@intermexbeauty.es';
+  // Regla: si no hay email de cliente, la confirmación va a info@garettespaña.es.
+  const to = emailCliente || env.CUSTOMER_FALLBACK_EMAIL || 'info@garettespaña.es';
   const sinEmail = !emailCliente;
 
   const total = eur(session.amount_total);
@@ -196,7 +196,7 @@ async function sendEmailCliente(env: Env, session: StripeSession, items: StripeL
     ? [addr.line1, addr.line2, addr.postal_code, addr.city, addr.country].filter(Boolean).join(', ')
     : null;
 
-  const subject = `${sinEmail ? '[SIN EMAIL CLIENTE] ' : ''}Pedido confirmado — Intermex Beauty (${total})`;
+  const subject = `${sinEmail ? '[SIN EMAIL CLIENTE] ' : ''}Pedido confirmado — Garett Beauty (${total})`;
   const html = `<h2 style="font-family:sans-serif">¡Gracias por tu compra${nombre ? `, ${nombre}` : ''}!</h2>
 <p style="font-family:sans-serif;font-size:14px">Tu pedido está confirmado. Estos son los datos:</p>
 <p style="font-family:sans-serif;font-size:14px"><strong>Nº de pedido:</strong> ${session.id}</p>
@@ -205,7 +205,7 @@ async function sendEmailCliente(env: Env, session: StripeSession, items: StripeL
 ${shipping ? `<h3 style="font-family:sans-serif">Envío</h3><p style="font-family:sans-serif;font-size:14px">${shipping}<br>${POLITICA_CLIENTE.plazosPeninsula}<br>${POLITICA_CLIENTE.plazosIslas}</p>` : ''}
 <p style="font-family:sans-serif;font-size:14px">${POLITICA_CLIENTE.devolucion}</p>
 <p style="font-family:sans-serif;font-size:14px">¿Dudas? Llámanos al ${POLITICA_CLIENTE.telefono} (${POLITICA_CLIENTE.horario}) o responde a este email.</p>
-<p style="font-family:sans-serif;font-size:12px;color:#888">Intermex Beauty · Nº de pedido ${session.id}</p>`;
+<p style="font-family:sans-serif;font-size:12px;color:#888">Garett Beauty · Nº de pedido ${session.id}</p>`;
   const text = `¡Gracias por tu compra!\n\nNº de pedido: ${session.id}\n\n${ITEMS_TEXT(items)}\n\nTotal: ${total}\n${shipping ? `\nEnvío: ${shipping}\n${POLITICA_CLIENTE.plazosPeninsula}\n${POLITICA_CLIENTE.plazosIslas}\n` : ''}\n${POLITICA_CLIENTE.devolucion}\n\n¿Dudas? ${POLITICA_CLIENTE.telefono} (${POLITICA_CLIENTE.horario})`;
 
   await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/email/sending/send`, {
@@ -213,7 +213,7 @@ ${shipping ? `<h3 style="font-family:sans-serif">Envío</h3><p style="font-famil
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       to,
-      from: { address: from, name: 'Intermex Beauty' },
+      from: { address: from, name: 'Garett Beauty' },
       subject,
       html,
       text,

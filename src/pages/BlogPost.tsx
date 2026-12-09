@@ -30,10 +30,10 @@ const BlogPost = () => {
     datePublished: post.date,
     publisher: {
       '@type': 'Organization',
-      name: 'Intermex Beauty',
+      name: 'Garett Beauty',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://intermexbeauty.es/logo-512.png'
+        url: 'https://garettespaña.es/logo-512.png'
       }
     }
   };

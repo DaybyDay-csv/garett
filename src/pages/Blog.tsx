@@ -11,15 +11,15 @@ const Blog = () => {
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'Intermex Beauty - Blog de Belleza',
+    name: 'Garett Beauty - Blog de Belleza',
     description: 'Guías, consejos y tutoriales sobre dispositivos de belleza profesional',
     url: `${window.location.origin}/blog`,
     publisher: {
       '@type': 'Organization',
-      name: 'Intermex Beauty',
+      name: 'Garett Beauty',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://intermexbeauty.es/logo-512.png'
+        url: 'https://garettespaña.es/logo-512.png'
       }
     }
   };

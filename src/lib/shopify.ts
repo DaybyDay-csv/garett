@@ -86,7 +86,7 @@ export async function fetchProducts(first: number = 50, query?: string): Promise
 export const GWP_PRODUCT_ID = 'gid://local/Product/gwp-hairband';
 export const GWP_VARIANT_ID = 'local://gwp-hairband/variant/0';
 export const GWP_THRESHOLD = 70; // €70 threshold
-export const GWP_PRODUCT_TITLE = 'Banda de Pelo Premium Intermex Beauty - Special BF';
+export const GWP_PRODUCT_TITLE = 'Banda de Pelo Premium Garett - Special BF';
 
 // Helper to check if product is GWP (should be hidden from frontend)
 export const isGWPProduct = (product: ShopifyProduct): boolean => {

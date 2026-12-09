@@ -11,13 +11,13 @@
 
 export const BRAND = {
   /** Nombre comercial de la tienda. */
-  name: "Intermex Beauty",
-  /** Entidad legal titular del sitio (domicilio fiscal pendiente de confirmar). */
-  legalName: "INTERMEX BEAUTY S.L. (CIF B75920421)",
+  name: "Garett Beauty",
+  /** Entidad legal titular del sitio. */
+  legalName: "GARETT Sp. z o.o.",
   /** Dominio oficial del sitio. */
-  domain: "intermexbeauty.es",
+  domain: "garettespaña.es",
   /** URL base absoluta del sitio. */
-  url: "https://intermexbeauty.es",
+  url: "https://garettespaña.es",
   /** Email público de contacto. */
-  email: "info@intermexbeauty.es",
+  email: "info@garettespaña.es",
 } as const;

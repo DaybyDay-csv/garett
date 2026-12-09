@@ -68,7 +68,7 @@ const Index = () => {
       name: BRAND.name,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://intermexbeauty.es/logo-512.png'
+        url: 'https://garettespaña.es/logo-512.png'
       }
     },
     potentialAction: {
@@ -93,7 +93,7 @@ const Index = () => {
               <span className="text-primary">Hasta -54%</span>
             </h2>
             <p className="animate-fade-up [animation-delay:160ms] text-base md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Liquidación por cierre de Intermex Beauty: beauty tech y relojes Garett con precio de derribo.{' '}
+              Liquidación Garett: beauty tech y relojes con precio de derribo.{' '}
               <span className="whitespace-nowrap font-medium text-foreground">
                 {STOCK_RELOJES} relojes en stock · hasta fin de existencias
               </span>
@@ -598,7 +598,7 @@ const Index = () => {
               <div className="aspect-[4/3] rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
                 <img
                   src={categoryLimpiezaFacial}
-                  alt="Dispositivos de belleza Intermex Beauty"
+                  alt="Dispositivos de belleza Garett Beauty"
                   className="w-full h-full object-cover opacity-90"
                 />
               </div>

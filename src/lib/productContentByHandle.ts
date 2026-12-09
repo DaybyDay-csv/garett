@@ -7,7 +7,7 @@ export const IPL_PULSOS = "400.000";
 
 // Contenido de PDP POR PRODUCTO (clave = handle del catálogo local).
 // Extraído de las fichas oficiales del fabricante y adaptado a
-// la estructura de alta conversión de Intermex Beauty.
+// la estructura de alta conversión de Garett Beauty.
 // Los productos sin entrada específica caen al contenido por categoría.
 export const PRODUCT_CONTENT_BY_HANDLE: Record<string, ProductContent> = {
   // ===== Masajeadores faciales =====

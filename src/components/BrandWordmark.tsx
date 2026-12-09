@@ -16,7 +16,7 @@ export const BrandWordmark = ({ className = "" }: BrandWordmarkProps) => (
     aria-label={BRAND.name}
     className={`inline-flex items-baseline whitespace-nowrap select-none leading-none ${className}`}
   >
-    <span className="font-extrabold tracking-[0.14em] uppercase">Intermex</span>
+    <span className="font-extrabold tracking-[0.14em] uppercase">Garett</span>
     <span className="ml-1.5 font-light tracking-[0.14em] uppercase opacity-80">Beauty</span>
   </span>
 );

@@ -1,5 +1,5 @@
 # Sitemap
-Sitemap: https://intermexbeauty.es/sitemap.xml
+Sitemap: https://garettespaña.es/sitemap.xml
 
 # Allow all crawlers
 User-agent: *

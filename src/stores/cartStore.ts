@@ -150,7 +150,7 @@ export const useCartStore = create<CartStore>()(
       }
     }),
     {
-      name: 'intermex-cart',
+      name: 'garett-cart',
       storage: createJSONStorage(() => localStorage),
     }
   )

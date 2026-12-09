@@ -105,7 +105,7 @@ const ComingSoon = () => {
         <div className="mt-16 flex flex-col items-center gap-4">
           <div className="w-8 h-px opacity-30" style={{ background: "hsl(0,0%,100%)" }} />
           <p className="text-xs tracking-[0.2em] uppercase opacity-30" style={{ color: "hsl(0,0%,100%)" }}>
-            Intermex Beauty España
+            Garett Beauty España
           </p>
         </div>
       </div>

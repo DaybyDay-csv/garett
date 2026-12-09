@@ -1,4 +1,4 @@
-# Guía de Optimización SEO - Intermex Beauty
+# Guía de Optimización SEO - Garett Beauty
 
 ## ✅ Implementado
 
